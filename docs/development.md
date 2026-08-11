@@ -29,7 +29,6 @@ The API project already has a `UserSecretsId`, so set secrets directly in `src/F
 
 ```bash
 cd src/FoundryBilling.Api
-dotnet user-secrets set "Azure:SubscriptionId" "<subscription-id>"
 dotnet user-secrets set "Azure:TenantId" "<tenant-id>"
 dotnet user-secrets set "AzureAd:TenantId" "<tenant-id>"
 dotnet user-secrets set "AzureAd:ClientId" "<entra-app-client-id>"

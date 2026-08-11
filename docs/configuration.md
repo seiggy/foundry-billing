@@ -51,8 +51,7 @@ The backend binds three options classes directly:
 
 | Key | Required | Default | Description |
 |---|---|---|---|
-| `Azure:SubscriptionId` | Yes for sync | empty | Subscription scanned for AI Foundry hubs |
-| `Azure:TenantId` | Recommended | empty | Pins `DefaultAzureCredential` to a tenant |
+| `Azure:TenantId` | Recommended | empty | Pins `DefaultAzureCredential` to the tenant whose accessible subscriptions are scanned |
 | `Azure:ManagementBaseUrl` | No | `https://management.azure.com/` | Base URL used by the registered ARM `HttpClient` |
 
 ### `Sync`
@@ -92,8 +91,7 @@ If `Cors:AllowedOrigins` is empty, the API falls back to:
 | Variable | Example | Why it exists |
 |---|---|---|
 | `ConnectionStrings__foundry-billing-db` | secret reference | PostgreSQL connection string injected from Key Vault |
-| `Azure__SubscriptionId` | subscription GUID | Enables hub discovery in the target subscription |
-| `Azure__TenantId` | tenant GUID | Azure credential tenant pinning |
+| `Azure__TenantId` | tenant GUID | Azure credential tenant pinning and subscription discovery scope |
 | `AZURE_CLIENT_ID` | managed identity client ID | Selects the user-assigned managed identity for `DefaultAzureCredential` |
 | `AzureAd__TenantId` | tenant GUID | OIDC configuration for the BFF |
 | `AzureAd__ClientId` | app registration GUID | OIDC client ID |
@@ -112,7 +110,6 @@ If `Cors:AllowedOrigins` is empty, the API falls back to:
 Configure secrets in `src/FoundryBilling.Api`:
 
 ```bash
-dotnet user-secrets set "Azure:SubscriptionId" "<subscription-id>"
 dotnet user-secrets set "Azure:TenantId" "<tenant-id>"
 dotnet user-secrets set "AzureAd:TenantId" "<tenant-id>"
 dotnet user-secrets set "AzureAd:ClientId" "<entra-app-client-id>"
@@ -120,6 +117,8 @@ dotnet user-secrets set "AzureAd:ClientSecret" "<entra-app-client-secret>"
 ```
 
 Use an app registration that allows the local callback URI `https://localhost:7220/auth/callback`.
+
+The Azure identity must have Reader, Monitoring Reader, and Cognitive Services User access on every subscription it should scan.
 
 ## Aspire AppHost topology
 

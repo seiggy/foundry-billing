@@ -5,10 +5,7 @@ using Azure.AI.Projects;
 using Azure.AI.Projects.Agents;
 using Azure.ResourceManager;
 using Azure.ResourceManager.CognitiveServices;
-using Azure.ResourceManager.Resources;
-using FoundryBilling.Api.Infrastructure;
 using FoundryBilling.Api.Models.Sync;
-using Microsoft.Extensions.Options;
 using System.ClientModel;
 
 namespace FoundryBilling.Api.Services.Sync;
@@ -17,52 +14,63 @@ public sealed class FoundryDiscoveryService : IFoundryDiscoveryService
 {
     private readonly ArmClient _armClient;
     private readonly TokenCredential _credential;
-    private readonly AzureBillingOptions _azureOptions;
     private readonly ILogger<FoundryDiscoveryService> _logger;
 
     public FoundryDiscoveryService(
         ArmClient armClient,
         TokenCredential credential,
-        IOptions<AzureBillingOptions> azureOptions,
         ILogger<FoundryDiscoveryService> logger)
     {
         _armClient = armClient;
         _credential = credential;
-        _azureOptions = azureOptions.Value;
         _logger = logger;
     }
 
     public async Task<IReadOnlyList<DiscoveredHub>> DiscoverHubsAsync(CancellationToken ct = default)
     {
-        var subscriptionId = _azureOptions.SubscriptionId;
-        if (string.IsNullOrWhiteSpace(subscriptionId))
-        {
-            _logger.LogWarning("Azure subscription ID is not configured. Skipping Foundry hub discovery.");
-            return [];
-        }
-
         try
         {
-            var subscription = _armClient.GetSubscriptionResource(
-                SubscriptionResource.CreateResourceIdentifier(subscriptionId));
-
             var discoveredHubs = new List<DiscoveredHub>();
-            await foreach (var account in subscription.GetCognitiveServicesAccountsAsync(ct))
+            await foreach (var subscription in _armClient.GetSubscriptions().GetAllAsync(ct))
             {
-                // Include both new Foundry hubs (AIServices) and legacy Azure OpenAI resources (OpenAI)
-                var kind = account.Data.Kind;
-                if (!string.Equals(kind, "AIServices", StringComparison.OrdinalIgnoreCase)
-                    && !string.Equals(kind, "OpenAI", StringComparison.OrdinalIgnoreCase))
+                try
                 {
-                    continue;
-                }
+                    await foreach (var account in subscription.GetCognitiveServicesAccountsAsync(ct))
+                    {
+                        // Include both new Foundry hubs (AIServices) and legacy Azure OpenAI resources (OpenAI)
+                        var kind = account.Data.Kind;
+                        if (!string.Equals(kind, "AIServices", StringComparison.OrdinalIgnoreCase)
+                            && !string.Equals(kind, "OpenAI", StringComparison.OrdinalIgnoreCase))
+                        {
+                            continue;
+                        }
 
-                discoveredHubs.Add(new DiscoveredHub(
-                    account.Id.ToString(),
-                    account.Data.Name,
-                    account.Id.SubscriptionId ?? subscriptionId,
-                    account.Id.ResourceGroupName ?? string.Empty,
-                    account.Data.Location.ToString()));
+                        discoveredHubs.Add(new DiscoveredHub(
+                            account.Id.ToString(),
+                            account.Data.Name,
+                            account.Id.SubscriptionId ?? subscription.Id.SubscriptionId ?? string.Empty,
+                            account.Id.ResourceGroupName ?? string.Empty,
+                            account.Data.Location.ToString()));
+                    }
+                }
+                catch (RequestFailedException ex) when (ex.Status is 401 or 403)
+                {
+                    _logger.LogWarning(
+                        ex,
+                        "Azure authorization failed during Foundry discovery for subscription {SubscriptionId}. Status: {Status}. Error code: {ErrorCode}.",
+                        subscription.Id.SubscriptionId,
+                        ex.Status,
+                        ex.ErrorCode);
+                }
+                catch (RequestFailedException ex)
+                {
+                    _logger.LogError(
+                        ex,
+                        "Azure request failed during Foundry discovery for subscription {SubscriptionId}. Status: {Status}. Error code: {ErrorCode}. Continuing with remaining subscriptions.",
+                        subscription.Id.SubscriptionId,
+                        ex.Status,
+                        ex.ErrorCode);
+                }
             }
 
             return discoveredHubs;
