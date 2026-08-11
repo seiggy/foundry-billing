@@ -61,7 +61,6 @@ Configure local secrets for Azure discovery and Entra sign-in:
 
 ```bash
 cd src/FoundryBilling.Api
-dotnet user-secrets set "Azure:SubscriptionId" "<subscription-id>"
 dotnet user-secrets set "Azure:TenantId" "<tenant-id>"
 dotnet user-secrets set "AzureAd:TenantId" "<tenant-id>"
 dotnet user-secrets set "AzureAd:ClientId" "<entra-app-client-id>"
@@ -81,10 +80,41 @@ Notes:
 - If the frontend dependencies have not been restored yet, run `npm install` once in `src/web` and re-run `aspire run`.
 - The API uses the local HTTPS callback path `https://localhost:7220/auth/callback`, so your Entra app registration must allow it.
 
+### Sign in to Azure CLI for tenant-wide discovery
+
+Disable the interactive subscription selector, then sign in to the configured tenant:
+
+```bash
+az config set core.login_experience_v2=off
+az login --tenant "<tenant-id>"
+```
+
+Do not run `az account set`; the worker enumerates every subscription the signed-in user can access in `Azure:TenantId`.
+
+The user needs these roles on each subscription to scan:
+
+- **Reader** to discover subscriptions and Foundry resources.
+- **Monitoring Reader** to query Azure Monitor metrics.
+- **Cognitive Services User** to read Foundry projects, deployments, and agents.
+
+An administrator with permission to create role assignments can grant them:
+
+```bash
+USER_OBJECT_ID="<entra-user-object-id>"
+SUBSCRIPTION_ID="<subscription-id>"
+SCOPE="/subscriptions/$SUBSCRIPTION_ID"
+
+az role assignment create --assignee-object-id "$USER_OBJECT_ID" --assignee-principal-type User --role "Reader" --scope "$SCOPE"
+az role assignment create --assignee-object-id "$USER_OBJECT_ID" --assignee-principal-type User --role "Monitoring Reader" --scope "$SCOPE"
+az role assignment create --assignee-object-id "$USER_OBJECT_ID" --assignee-principal-type User --role "Cognitive Services User" --scope "$SCOPE"
+```
+
+Repeat the assignments for every subscription the worker should scan.
+
 ### Trigger the first sync
 
 1. Open the web endpoint from the Aspire dashboard.
-2. Sign in with an account that can read the target subscription and Azure Monitor metrics.
+2. Sign in to the app.
 3. Go to **Sync**.
 4. Click **Run Sync Now**.
 5. Wait for the status card and run history table to show a completed sync.

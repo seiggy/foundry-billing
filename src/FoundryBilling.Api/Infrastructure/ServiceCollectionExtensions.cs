@@ -38,11 +38,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton(serviceProvider =>
         {
             var credential = serviceProvider.GetRequiredService<TokenCredential>();
-            var options = serviceProvider.GetRequiredService<IOptions<AzureBillingOptions>>().Value;
-
-            return string.IsNullOrWhiteSpace(options.SubscriptionId)
-                ? new ArmClient(credential)
-                : new ArmClient(credential, options.SubscriptionId);
+            return new ArmClient(credential);
         });
 
         services.AddHttpClient(AzureManagementClientName, (serviceProvider, client) =>

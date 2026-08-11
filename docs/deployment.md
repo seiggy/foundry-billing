@@ -73,7 +73,6 @@ Terraform outputs:
 
 The deployed app receives:
 
-- `Azure__SubscriptionId`
 - `Azure__TenantId`
 - `AZURE_CLIENT_ID`
 - `AzureAd__TenantId`
@@ -146,7 +145,6 @@ cd src/FoundryBilling.Api
 dotnet user-secrets set "AzureAd:TenantId" "<tenant-id>"
 dotnet user-secrets set "AzureAd:ClientId" "<client-id>"
 dotnet user-secrets set "AzureAd:ClientSecret" "<client-secret>"
-dotnet user-secrets set "Azure:SubscriptionId" "<subscription-id>"
 dotnet user-secrets set "Azure:TenantId" "<tenant-id>"
 ```
 
@@ -203,7 +201,7 @@ Check:
 
 Check:
 
-- `Azure__SubscriptionId`
+- `Azure__TenantId`
 - managed identity role assignments at the subscription scope
 - whether the target accounts are AI Services accounts with `kind=AIServices`
 

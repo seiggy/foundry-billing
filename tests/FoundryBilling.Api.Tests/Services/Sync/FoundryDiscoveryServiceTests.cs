@@ -5,11 +5,9 @@ using Azure.ResourceManager.CognitiveServices;
 using Azure.ResourceManager.CognitiveServices.Mocking;
 using Azure.ResourceManager.Resources;
 using FluentAssertions;
-using FoundryBilling.Api.Infrastructure;
 using FoundryBilling.Api.Models.Sync;
 using FoundryBilling.Api.Services.Sync;
 using Microsoft.Extensions.Logging.Abstractions;
-using Microsoft.Extensions.Options;
 using NSubstitute;
 
 namespace FoundryBilling.Api.Tests.Services.Sync;
@@ -27,9 +25,9 @@ public sealed class FoundryDiscoveryServiceTests
             SyncAzureSdkTestHelper.CreateAccountResource(subscriptionId, "rg-b", "speech-alpha", "SpeechServices", "westus")
         };
         var subscription = new TestSubscriptionResource(subscriptionId, accountResources, hubResource: null);
-        var armClient = new TestArmClient(subscription, hubResource: null);
+        var armClient = new TestArmClient([subscription], hubResource: null);
 
-        var service = CreateService(armClient, subscriptionId);
+        var service = CreateService(armClient);
 
         var discoveredHubs = await service.DiscoverHubsAsync();
 
@@ -40,6 +38,53 @@ public sealed class FoundryDiscoveryServiceTests
         hub.SubscriptionId.Should().Be("11111111-1111-1111-1111-111111111111");
         hub.ResourceGroup.Should().Be("rg-a");
         hub.Region.Should().Be("eastus");
+    }
+
+    [Fact]
+    public async Task DiscoverHubsAsync_returns_accounts_from_every_subscription()
+    {
+        var subscriptions = new[]
+        {
+            new TestSubscriptionResource(
+                "11111111-1111-1111-1111-111111111111",
+                [SyncAzureSdkTestHelper.CreateAccountResource("11111111-1111-1111-1111-111111111111", "rg-a", "hub-alpha", "AIServices", "eastus")],
+                hubResource: null),
+            new TestSubscriptionResource(
+                "22222222-2222-2222-2222-222222222222",
+                [SyncAzureSdkTestHelper.CreateAccountResource("22222222-2222-2222-2222-222222222222", "rg-b", "hub-beta", "OpenAI", "westus")],
+                hubResource: null)
+        };
+
+        var service = CreateService(new TestArmClient(subscriptions, hubResource: null));
+
+        var discoveredHubs = await service.DiscoverHubsAsync();
+
+        discoveredHubs.Select(hub => hub.SubscriptionId).Should().BeEquivalentTo(
+            "11111111-1111-1111-1111-111111111111",
+            "22222222-2222-2222-2222-222222222222");
+    }
+
+    [Fact]
+    public async Task DiscoverHubsAsync_continues_after_subscription_request_failure()
+    {
+        var subscriptions = new[]
+        {
+            new TestSubscriptionResource(
+                "11111111-1111-1111-1111-111111111111",
+                [],
+                hubResource: null,
+                new RequestFailedException(500, "Service unavailable", "InternalServerError", null)),
+            new TestSubscriptionResource(
+                "22222222-2222-2222-2222-222222222222",
+                [SyncAzureSdkTestHelper.CreateAccountResource("22222222-2222-2222-2222-222222222222", "rg-b", "hub-beta", "AIServices", "westus")],
+                hubResource: null)
+        };
+
+        var discoveredHubs = await CreateService(new TestArmClient(subscriptions, hubResource: null))
+            .DiscoverHubsAsync();
+
+        discoveredHubs.Should().ContainSingle()
+            .Which.SubscriptionId.Should().Be("22222222-2222-2222-2222-222222222222");
     }
 
     [Fact]
@@ -61,9 +106,9 @@ public sealed class FoundryDiscoveryServiceTests
         };
         var hub = new TestAccountResource(deploymentResources);
         var subscription = new TestSubscriptionResource(subscriptionId, [], hub);
-        var armClient = new TestArmClient(subscription, hub);
+        var armClient = new TestArmClient([subscription], hub);
 
-        var service = CreateService(armClient, subscriptionId);
+        var service = CreateService(armClient);
 
         var discoveredDeployments = await service.DiscoverDeploymentsAsync(hubResourceId);
 
@@ -77,24 +122,27 @@ public sealed class FoundryDiscoveryServiceTests
         deployment.Capacity.Should().Be(4);
     }
 
-    private static FoundryDiscoveryService CreateService(ArmClient armClient, string subscriptionId)
+    private static FoundryDiscoveryService CreateService(ArmClient armClient)
     {
-        var options = Substitute.For<IOptions<AzureBillingOptions>>();
-        options.Value.Returns(new AzureBillingOptions { SubscriptionId = subscriptionId });
         var credential = Substitute.For<TokenCredential>();
 
         return new FoundryDiscoveryService(
             armClient,
             credential,
-            options,
             NullLogger<FoundryDiscoveryService>.Instance);
     }
 
-    private sealed class TestArmClient(SubscriptionResource? subscription, CognitiveServicesAccountResource? hubResource) : ArmClient
+    private sealed class TestArmClient(
+        IReadOnlyList<SubscriptionResource> subscriptions,
+        CognitiveServicesAccountResource? hubResource) : ArmClient
     {
+        private readonly TestSubscriptionCollection _subscriptions = new(subscriptions);
+
+        public override SubscriptionCollection GetSubscriptions() => _subscriptions;
+
         public override SubscriptionResource GetSubscriptionResource(ResourceIdentifier id)
         {
-            return subscription ?? throw new InvalidOperationException("No subscription resource configured.");
+            return subscriptions.Single(subscription => subscription.Id == id);
         }
 
         public override T GetCachedClient<T>(Func<ArmClient, T> factory)
@@ -118,13 +166,22 @@ public sealed class FoundryDiscoveryServiceTests
         }
     }
 
+    private sealed class TestSubscriptionCollection(IReadOnlyList<SubscriptionResource> subscriptions) : SubscriptionCollection
+    {
+        public override AsyncPageable<SubscriptionResource> GetAllAsync(CancellationToken cancellationToken = default)
+        {
+            return SyncAzureSdkTestHelper.CreateAsyncPageable(subscriptions.ToArray());
+        }
+    }
+
     private sealed class TestSubscriptionResource(
         string subscriptionId,
         IReadOnlyList<CognitiveServicesAccountResource> accounts,
-        CognitiveServicesAccountResource? hubResource) : SubscriptionResource
+        CognitiveServicesAccountResource? hubResource,
+        RequestFailedException? discoveryException = null) : SubscriptionResource
     {
         private readonly ResourceIdentifier _id = SubscriptionResource.CreateResourceIdentifier(subscriptionId);
-        private readonly TestMockableSubscriptionResource _mockable = new(accounts, hubResource);
+        private readonly TestMockableSubscriptionResource _mockable = new(accounts, hubResource, discoveryException);
 
         public override ResourceIdentifier Id => _id;
 
@@ -141,7 +198,8 @@ public sealed class FoundryDiscoveryServiceTests
 
     private sealed class TestMockableSubscriptionResource(
         IReadOnlyList<CognitiveServicesAccountResource> accounts,
-        CognitiveServicesAccountResource? hubResource) : MockableCognitiveServicesSubscriptionResource
+        CognitiveServicesAccountResource? hubResource,
+        RequestFailedException? discoveryException) : MockableCognitiveServicesSubscriptionResource
     {
         private readonly IReadOnlyList<CognitiveServicesAccountResource> _accounts = accounts;
         private readonly CognitiveServicesAccountResource? _hubResource = hubResource;
@@ -153,6 +211,11 @@ public sealed class FoundryDiscoveryServiceTests
 
         public override AsyncPageable<CognitiveServicesAccountResource> GetCognitiveServicesAccountsAsync(CancellationToken cancellationToken = default)
         {
+            if (discoveryException is not null)
+            {
+                throw discoveryException;
+            }
+
             return SyncAzureSdkTestHelper.CreateAsyncPageable(_accounts.ToArray());
         }
     }

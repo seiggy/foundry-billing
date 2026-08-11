@@ -85,11 +85,10 @@ dotnet user-secrets set "AzureAd:ClientSecret" "<client-secret>"
 
 ## 3. Configure Azure Billing Access
 
-The Managed Identity created by Terraform already has Reader + Monitoring Reader + Cognitive Services User on the subscription. For local dev, ensure your `az login` identity has the same roles.
+The Managed Identity created by Terraform already has Reader + Monitoring Reader + Cognitive Services User on the deployment subscription. Grant those roles on every tenant subscription the app should scan. For local dev, ensure your `az login` identity has the same access.
 
 ```bash
 cd src/FoundryBilling.Api
-dotnet user-secrets set "Azure:SubscriptionId" "<subscription-id>"
 dotnet user-secrets set "Azure:TenantId" "<tenant-id>"
 ```
 

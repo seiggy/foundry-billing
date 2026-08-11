@@ -36,11 +36,6 @@ resource "azurerm_container_app" "api" {
       }
 
       env {
-        name  = "Azure__SubscriptionId"
-        value = local.effective_subscription_id
-      }
-
-      env {
         name  = "Azure__TenantId"
         value = local.effective_tenant_id
       }
