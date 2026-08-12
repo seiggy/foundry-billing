@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-11T18:08:23.137-04:00",
+  "title": "Design System: Foundry Billing",
+  "extensions": {
+    "colorMeta": {
+      "console-canvas": {
+        "role": "neutral",
+        "displayName": "Console Canvas",
+        "canonical": "#0c111b",
+        "tonalRamp": ["oklch(15% 0.022 263.8)", "oklch(26% 0.022 263.8)", "oklch(38% 0.022 263.8)", "oklch(49% 0.022 263.8)", "oklch(61% 0.022 263.8)", "oklch(72% 0.022 263.8)", "oklch(84% 0.022 263.8)", "oklch(95% 0.022 263.8)"]
+      },
+      "console-panel": {
+        "role": "neutral",
+        "displayName": "Console Panel",
+        "canonical": "#111927",
+        "tonalRamp": ["oklch(15% 0.030 261.3)", "oklch(26% 0.030 261.3)", "oklch(38% 0.030 261.3)", "oklch(49% 0.030 261.3)", "oklch(61% 0.030 261.3)", "oklch(72% 0.030 261.3)", "oklch(84% 0.030 261.3)", "oklch(95% 0.030 261.3)"]
+      },
+      "console-panel-strong": {
+        "role": "neutral",
+        "displayName": "Console Panel Strong",
+        "canonical": "#152133",
+        "tonalRamp": ["oklch(15% 0.039 258.3)", "oklch(26% 0.039 258.3)", "oklch(38% 0.039 258.3)", "oklch(49% 0.039 258.3)", "oklch(61% 0.039 258.3)", "oklch(72% 0.039 258.3)", "oklch(84% 0.039 258.3)", "oklch(95% 0.039 258.3)"]
+      },
+      "console-panel-muted": {
+        "role": "neutral",
+        "displayName": "Console Panel Muted",
+        "canonical": "#0f1724",
+        "tonalRamp": ["oklch(15% 0.029 259.9)", "oklch(26% 0.029 259.9)", "oklch(38% 0.029 259.9)", "oklch(49% 0.029 259.9)", "oklch(61% 0.029 259.9)", "oklch(72% 0.029 259.9)", "oklch(84% 0.029 259.9)", "oklch(95% 0.029 259.9)"]
+      },
+      "console-text": {
+        "role": "neutral",
+        "displayName": "Console Text",
+        "canonical": "#94a3b8",
+        "tonalRamp": ["oklch(15% 0.035 256.8)", "oklch(26% 0.035 256.8)", "oklch(38% 0.035 256.8)", "oklch(49% 0.035 256.8)", "oklch(61% 0.035 256.8)", "oklch(72% 0.035 256.8)", "oklch(84% 0.035 256.8)", "oklch(95% 0.035 256.8)"]
+      },
+      "console-text-strong": {
+        "role": "neutral",
+        "displayName": "Console Text Strong",
+        "canonical": "#e2e8f0",
+        "tonalRamp": ["oklch(15% 0.013 255.5)", "oklch(26% 0.013 255.5)", "oklch(38% 0.013 255.5)", "oklch(49% 0.013 255.5)", "oklch(61% 0.013 255.5)", "oklch(72% 0.013 255.5)", "oklch(84% 0.013 255.5)", "oklch(95% 0.013 255.5)"]
+      },
+      "console-border": {
+        "role": "neutral",
+        "displayName": "Console Border",
+        "canonical": "#223047",
+        "tonalRamp": ["oklch(15% 0.046 260)", "oklch(26% 0.046 260)", "oklch(38% 0.046 260)", "oklch(49% 0.046 260)", "oklch(61% 0.046 260)", "oklch(72% 0.046 260)", "oklch(84% 0.046 260)", "oklch(95% 0.046 260)"]
+      },
+      "signal-teal": {
+        "role": "primary",
+        "displayName": "Signal Teal",
+        "canonical": "#4fd1c5",
+        "tonalRamp": ["oklch(15% 0.114 186.6)", "oklch(26% 0.114 186.6)", "oklch(38% 0.114 186.6)", "oklch(49% 0.114 186.6)", "oklch(61% 0.114 186.6)", "oklch(72% 0.114 186.6)", "oklch(84% 0.114 186.6)", "oklch(95% 0.114 186.6)"]
+      },
+      "docs-canvas-deep": {
+        "role": "neutral",
+        "displayName": "Manual Deep Canvas",
+        "canonical": "#080c13",
+        "tonalRamp": ["oklch(15% 0.018 258)", "oklch(26% 0.018 258)", "oklch(38% 0.018 258)", "oklch(49% 0.018 258)", "oklch(61% 0.018 258)", "oklch(72% 0.018 258)", "oklch(84% 0.018 258)", "oklch(95% 0.018 258)"]
+      },
+      "docs-text": {
+        "role": "neutral",
+        "displayName": "Manual Text",
+        "canonical": "#a8b5c8",
+        "tonalRamp": ["oklch(15% 0.030 255)", "oklch(26% 0.030 255)", "oklch(38% 0.030 255)", "oklch(49% 0.030 255)", "oklch(61% 0.030 255)", "oklch(72% 0.030 255)", "oklch(84% 0.030 255)", "oklch(95% 0.030 255)"]
+      },
+      "docs-text-strong": {
+        "role": "neutral",
+        "displayName": "Manual Text Strong",
+        "canonical": "#edf2f8",
+        "tonalRamp": ["oklch(15% 0.010 255)", "oklch(26% 0.010 255)", "oklch(38% 0.010 255)", "oklch(49% 0.010 255)", "oklch(61% 0.010 255)", "oklch(72% 0.010 255)", "oklch(84% 0.010 255)", "oklch(95% 0.010 255)"]
+      },
+      "docs-text-muted": {
+        "role": "neutral",
+        "displayName": "Manual Text Muted",
+        "canonical": "#718096",
+        "tonalRamp": ["oklch(15% 0.034 256)", "oklch(26% 0.034 256)", "oklch(38% 0.034 256)", "oklch(49% 0.034 256)", "oklch(61% 0.034 256)", "oklch(72% 0.034 256)", "oklch(84% 0.034 256)", "oklch(95% 0.034 256)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Application identity and authentication headings." },
+      "headline": { "displayName": "Headline", "purpose": "Dominant summary values and high-salience metrics." },
+      "title": { "displayName": "Title", "purpose": "Panel and section titles." },
+      "body": { "displayName": "Body", "purpose": "Descriptions, notes, and general interface copy." },
+      "label": { "displayName": "Label", "purpose": "Compact table, card, and field labels." },
+      "mono": { "displayName": "Mono", "purpose": "Identifiers, timestamps, prices, and exact operational values." },
+      "docs-display": { "displayName": "Manual Display", "purpose": "Documentation-home thesis only." },
+      "docs-page-title": { "displayName": "Manual Page Title", "purpose": "Short article and home headings." },
+      "docs-section": { "displayName": "Manual Section", "purpose": "Major reading landmarks." },
+      "docs-body": { "displayName": "Manual Body", "purpose": "Instructions and explanations within the reading measure." },
+      "docs-label": { "displayName": "Manual Label", "purpose": "Task-group headings and compact metadata." },
+      "docs-mono": { "displayName": "Manual Mono", "purpose": "Instrument-grade block code." }
+    },
+    "shadows": [
+      {
+        "name": "active-signal-ring",
+        "value": "0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent)",
+        "purpose": "Reinforces the selected primary-navigation tile."
+      },
+      {
+        "name": "selected-inset-ring",
+        "value": "inset 0 0 0 1px rgba(79, 209, 197, 0.35)",
+        "purpose": "Reinforces the chosen option inside segmented controls."
+      },
+      {
+        "name": "manual-active-rail",
+        "value": "inset 2px 0 0 var(--signal)",
+        "purpose": "Marks only the current documentation destination."
+      },
+      {
+        "name": "search-modal-lift",
+        "value": "0 28px 90px rgba(0, 0, 0, 0.55)",
+        "purpose": "Separates the open search dialog from its scrim."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-fast",
+        "value": "160ms ease",
+        "purpose": "Border, color, transform, and active-state transitions."
+      },
+      {
+        "name": "manual-drawer",
+        "value": "220ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Moves the documentation sidebar on and off the mobile canvas."
+      }
+    ],
+    "breakpoints": [
+      { "name": "compact", "value": "900px" },
+      { "name": "manual-outline-hidden", "value": "1180px" },
+      { "name": "manual-drawer", "value": "820px" },
+      { "name": "manual-small", "value": "520px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Action Button",
+      "kind": "button",
+      "refersTo": "button-action",
+      "description": "Compact pill action for refresh, retry, sign-in, and sync commands.",
+      "html": "<button class=\"ds-action-button\" type=\"button\">REFRESH</button>",
+      "css": ".ds-action-button { border: 1px solid var(--border); border-radius: 999px; padding: 0.45rem 0.85rem; background: var(--panel-muted); color: var(--text-h); font: 400 1rem/1.5 Inter, 'Segoe UI', system-ui, sans-serif; cursor: pointer; transition: border-color 160ms ease, transform 160ms ease; } .ds-action-button:hover { border-color: var(--accent); transform: translateY(-1px); } .ds-action-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .ds-action-button:active { transform: translateY(0); }"
+    },
+    {
+      "name": "Navigation Tab",
+      "kind": "nav",
+      "refersTo": "nav-tab-active",
+      "description": "Descriptive primary-route tile shown in its selected state.",
+      "html": "<button class=\"ds-nav-tab ds-is-active\" type=\"button\"><span class=\"ds-nav-label\">Analytics</span><span class=\"ds-nav-description\">Usage curves, model mix, deployment burn</span></button>",
+      "css": ".ds-nav-tab { min-width: 10rem; border: 1px solid var(--border); border-radius: 1rem; background: var(--panel-bg); color: var(--text); padding: 1rem 1.1rem; text-align: left; display: flex; flex-direction: column; gap: 0.35rem; cursor: pointer; transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease; } .ds-nav-label { color: var(--text-h); font: 600 1rem/1.5 Inter, 'Segoe UI', system-ui, sans-serif; } .ds-nav-description { font: 400 0.9rem/1.5 Inter, 'Segoe UI', system-ui, sans-serif; } .ds-nav-tab:hover { border-color: var(--accent); transform: translateY(-1px); } .ds-nav-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .ds-nav-tab.ds-is-active { border-color: var(--accent); background: var(--panel-strong); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); } .ds-nav-tab:active { transform: translateY(0); }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "description": "Pill selector for fixed analytics and capacity windows.",
+      "html": "<div class=\"ds-segmented\" role=\"tablist\"><button class=\"ds-segment\" role=\"tab\" type=\"button\">30 days</button><button class=\"ds-segment ds-is-active\" role=\"tab\" aria-selected=\"true\" type=\"button\">60 days</button><button class=\"ds-segment\" role=\"tab\" type=\"button\">90 days</button></div>",
+      "css": ".ds-segmented { display: inline-flex; gap: 0.35rem; padding: 0.35rem; border: 1px solid var(--border); border-radius: 999px; background: var(--panel-muted); } .ds-segment { border: 0; border-radius: 999px; background: transparent; color: var(--text); padding: 0.5rem 0.9rem; font: 400 1rem/1.5 Inter, 'Segoe UI', system-ui, sans-serif; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; } .ds-segment:hover { color: var(--text-h); } .ds-segment:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .ds-segment.ds-is-active { background: var(--panel-strong); color: var(--text-h); box-shadow: inset 0 0 0 1px rgba(79, 209, 197, 0.35); } .ds-segment:active { color: var(--accent); }"
+    },
+    {
+      "name": "Summary Card",
+      "kind": "card",
+      "description": "High-salience operational metric with exact-value support.",
+      "html": "<article class=\"ds-summary-card\"><span class=\"ds-summary-label\">TOTAL TOKENS</span><strong class=\"ds-summary-value\">12.4M</strong><p class=\"ds-summary-detail\">12,438,021 tokens</p></article>",
+      "css": ".ds-summary-card { border: 1px solid var(--border); border-radius: 1rem; background: var(--panel-bg); color: var(--text); padding: 1.1rem 1.2rem; font-family: Inter, 'Segoe UI', system-ui, sans-serif; } .ds-summary-label { display: block; margin-bottom: 0.45rem; font-size: 0.88rem; letter-spacing: 0.08em; } .ds-summary-value { display: block; color: var(--text-h); font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.1; font-variant-numeric: tabular-nums; } .ds-summary-detail { margin: 0.5rem 0 0; } .ds-summary-card:hover { border-color: var(--accent); } .ds-summary-card:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Field Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Dark filter or calculator field with a clear keyboard focus ring.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">MODEL NAME</span><input class=\"ds-field-input\" placeholder=\"Search models\" /></label>",
+      "css": ".ds-field { display: grid; gap: 0.45rem; color: var(--text); font-family: Inter, 'Segoe UI', system-ui, sans-serif; } .ds-field-label { font-size: 0.82rem; letter-spacing: 0.08em; } .ds-field-input { width: 100%; border: 1px solid var(--border); border-radius: 0.8rem; background: var(--panel-muted); color: var(--text-h); padding: 0.7rem 0.85rem; font: inherit; } .ds-field-input::placeholder { color: #64748b; } .ds-field-input:hover { border-color: var(--accent); } .ds-field-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .ds-field-input:active { border-color: var(--accent); }"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Compact run-state marker with a current-color status dot.",
+      "html": "<span class=\"ds-status-pill ds-is-running\">RUNNING</span>",
+      "css": ".ds-status-pill { display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--border); border-radius: 999px; padding: 0.3rem 0.65rem; background: var(--panel-muted); color: var(--text-h); font: 600 0.82rem/1.5 Inter, 'Segoe UI', system-ui, sans-serif; } .ds-status-pill::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: currentColor; } .ds-status-pill.ds-is-running { border-color: rgba(79, 209, 197, 0.5); color: var(--accent); } .ds-status-pill:hover { background: var(--panel-strong); } .ds-status-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Primary bordered container for charts, lists, forms, and operational detail.",
+      "html": "<section class=\"ds-panel\"><header class=\"ds-panel-header\"><div><h3 class=\"ds-panel-title\">Model breakdown</h3><p class=\"ds-panel-subtitle\">Sorted by total token volume.</p></div></header><div class=\"ds-panel-body\">Operational content</div></section>",
+      "css": ".ds-panel { border: 1px solid var(--border); border-radius: 1rem; background: var(--panel-bg); color: var(--text); padding: 1.25rem; font-family: Inter, 'Segoe UI', system-ui, sans-serif; } .ds-panel-header { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; margin-bottom: 1rem; } .ds-panel-title { margin: 0; color: var(--text-h); font-size: 1.1rem; line-height: 1.1; } .ds-panel-subtitle { margin: 0.35rem 0 0; } .ds-panel:hover { border-color: var(--accent); } .ds-panel:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Data Table",
+      "kind": "custom",
+      "description": "Horizontally preserved operations table with compact headers and exact values.",
+      "html": "<div class=\"ds-table-scroll\"><table class=\"ds-table\"><thead><tr><th>DEPLOYMENT</th><th class=\"ds-mono\">TOTAL</th></tr></thead><tbody><tr><td>gpt-4.1-prod</td><td class=\"ds-mono\">12,438,021</td></tr></tbody></table></div>",
+      "css": ".ds-table-scroll { overflow-x: auto; } .ds-table { width: 100%; min-width: 32rem; border-collapse: collapse; color: var(--text); font-family: Inter, 'Segoe UI', system-ui, sans-serif; } .ds-table th, .ds-table td { padding: 0.85rem 0.75rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; } .ds-table th { font-size: 0.8rem; letter-spacing: 0.08em; } .ds-table tbody tr:hover { background: rgba(21, 33, 51, 0.45); } .ds-table:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .ds-mono { color: var(--text-h); font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Documentation Compact Action",
+      "kind": "button",
+      "refersTo": "docs-compact-action",
+      "description": "Pill utility used for search, repository, edit, and code-copy actions.",
+      "html": "<button class=\"ds-docs-action\" type=\"button\">Search docs <kbd>Ctrl K</kbd></button>",
+      "css": ".ds-docs-action { min-height: 2.55rem; display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.45rem 0.8rem; border: 1px solid var(--border); border-radius: 999px; color: #a8b5c8; background: var(--panel-muted); font: 400 0.84rem/1.65 Onest, 'Segoe UI', system-ui, sans-serif; cursor: pointer; } .ds-docs-action kbd { padding: 0.15rem 0.4rem; border: 1px solid var(--border); border-radius: 0.35rem; color: #718096; background: var(--canvas); font: inherit; font-size: 0.72rem; } .ds-docs-action:hover { border-color: rgba(79, 209, 197, 0.36); color: #edf2f8; } .ds-docs-action:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; } .ds-docs-action:active { color: var(--signal); }"
+    },
+    {
+      "name": "Documentation Navigation Item",
+      "kind": "nav",
+      "refersTo": "docs-nav-item-active",
+      "description": "Task-grouped manual destination shown in its active-only depth state.",
+      "html": "<nav class=\"ds-docs-nav\"><p>BUILD</p><a class=\"ds-docs-nav-item ds-is-active\" href=\"#\">Development guide</a><a class=\"ds-docs-nav-item\" href=\"#\">Configuration</a></nav>",
+      "css": ".ds-docs-nav { width: 17rem; display: grid; gap: 0.2rem; font-family: Onest, 'Segoe UI', system-ui, sans-serif; } .ds-docs-nav p { margin: 0 0 0.35rem; color: #718096; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.11em; } .ds-docs-nav-item { display: block; padding: 0.48rem 0.75rem; border-radius: 0.55rem; color: #a8b5c8; font-size: 0.86rem; text-decoration: none; } .ds-docs-nav-item:hover { color: #edf2f8; background: var(--panel-strong); } .ds-docs-nav-item:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; } .ds-docs-nav-item.ds-is-active { color: #edf2f8; background: var(--panel-strong); box-shadow: inset 2px 0 0 var(--signal); } .ds-docs-nav-item:active { color: var(--signal); }"
+    },
+    {
+      "name": "Documentation Search Field",
+      "kind": "input",
+      "refersTo": "docs-search-field",
+      "description": "Focused field inside the dependency-free native search dialog.",
+      "html": "<label class=\"ds-docs-search\"><span class=\"ds-docs-search-mark\" aria-hidden=\"true\">⌕</span><input type=\"search\" placeholder=\"Search architecture, deployment, API…\"><button type=\"button\">Esc</button></label>",
+      "css": ".ds-docs-search { display: flex; align-items: center; gap: 0.65rem; padding: 0.65rem 0.75rem; border: 1px solid rgba(79, 209, 197, 0.36); border-radius: 0.7rem; color: #a8b5c8; background: var(--canvas); font-family: Onest, 'Segoe UI', system-ui, sans-serif; } .ds-docs-search-mark { color: var(--signal); } .ds-docs-search input { flex: 1; min-width: 0; border: 0; outline: 0; color: #edf2f8; background: transparent; font: inherit; } .ds-docs-search input::placeholder { color: #718096; } .ds-docs-search button { border: 0; color: #718096; background: transparent; font: inherit; font-size: 0.72rem; cursor: pointer; } .ds-docs-search:hover { border-color: var(--signal); } .ds-docs-search:focus-within { outline: 2px solid var(--signal); outline-offset: 3px; } .ds-docs-search button:active { color: var(--signal); }"
+    },
+    {
+      "name": "Documentation Code Block",
+      "kind": "custom",
+      "refersTo": "docs-code-block",
+      "description": "Instrument-grade code surface with a dependency-free copy action.",
+      "html": "<pre class=\"ds-docs-code\"><code>azd up</code><button class=\"ds-docs-copy\" type=\"button\">Copy</button></pre>",
+      "css": ".ds-docs-code { position: relative; max-width: 100%; overflow-x: auto; margin: 0; padding: 1.15rem 1.25rem; border: 1px solid var(--border); border-radius: 0.8rem; color: #d7e2ef; background: #080d15; font: 400 0.82rem/1.65 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; } .ds-docs-copy { position: absolute; top: 0.55rem; right: 0.55rem; padding: 0.3rem 0.55rem; border: 1px solid var(--border); border-radius: 999px; color: #718096; background: var(--panel-bg); font: 400 0.7rem/1.65 Onest, 'Segoe UI', system-ui, sans-serif; cursor: pointer; } .ds-docs-copy:hover { color: #edf2f8; border-color: rgba(79, 209, 197, 0.36); } .ds-docs-copy:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; } .ds-docs-copy:active { color: var(--signal); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Operations Console and Guided Operations Manual",
+    "overview": "Foundry Billing has two coordinated surfaces. The application is a dense, dark Operations Console for inventory, consumption, capacity, and sync state. The documentation is its Guided Operations Manual: a focused reading surface that helps operators orient to the real system, choose a job, follow verified instructions, and retain their place across architecture, build, deployment, and operations.\n\nBoth surfaces share the cool navy tonal stack, restrained Signal Teal, explicit state, stable geometry, and instrument-grade code and values. The console remains compact and data-forward; the manual adds a more editorial Onest reading hierarchy, persistent task-grouped wayfinding, and a bounded reading column without turning into a themed blog or disconnected card wall.",
+    "keyCharacteristics": [
+      "Dark cool-toned operational canvas shared across application and documentation",
+      "Signal Teal reserved for interaction, selection, focus, and meaningful state",
+      "Bordered tonal surfaces with depth shown only by active state or modal necessity",
+      "Rounded information surfaces and pill-shaped compact actions",
+      "Dense console numerics paired with a spacious, guided Onest reading surface",
+      "Task-oriented documentation topology with responsive wayfinding"
+    ],
+    "rules": [
+      {
+        "name": "The Signal, Not Paint Rule",
+        "body": "Signal Teal marks interaction, selection, focus, or meaningful operational state; it does not become a general surface fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tonal Stack Rule",
+        "body": "Build hierarchy by moving among canvas, panel, strong panel, muted panel, and the manual's deep canvas before introducing another hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Instrument Readout Rule",
+        "body": "Use tabular numerals for metrics, costs, timestamps, and values that operators compare vertically.",
+        "section": "typography"
+      },
+      {
+        "name": "The Licensed Reading Voice Rule",
+        "body": "Documentation uses the repository's self-hosted Onest 400 and 700 assets; do not replace them with a network font or use Onest to displace Inter in the Operations Console.",
+        "section": "typography"
+      },
+      {
+        "name": "The Active-Only Depth Rule",
+        "body": "Resting surfaces are flat; depth belongs to selected state, focus, status, or the open modal layer.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Two Silhouettes Rule",
+        "body": "Use softly rounded rectangles for information and reading surfaces, and pills for compact actions, filters, tags, statuses, and documentation utilities.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do preserve the Operations Console tokens and components for the application while using Onest and the documentation scale only on the manual.",
+      "Do use the shared tonal stack and reserve Signal Teal for focus, links, selection, primary action, and meaningful state.",
+      "Do organize documentation navigation around reader jobs and keep articles within the 49rem reading measure.",
+      "Do hide the outline at 1180px, use the drawer at 820px, and switch to the dedicated mobile system map.",
+      "Do keep search and code-copy dependency-free, keyboard accessible, and reduced-motion aware.",
+      "Do label synthetic examples explicitly."
+    ],
+    "donts": [
+      "Don't add resting card shadows; borders and tonal surfaces carry structural depth.",
+      "Don't turn documentation sections into a wall of disconnected reference cards.",
+      "Don't replace licensed self-hosted Onest with a network font or apply it to the Operations Console.",
+      "Don't squeeze the outline, sidebar, architecture map, or wide operational tables until they become unreadable.",
+      "Don't present synthetic examples, claims, screenshots, testimonials, or benchmarks as real evidence."
+    ]
+  }
+}

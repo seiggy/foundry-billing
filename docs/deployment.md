@@ -4,8 +4,6 @@ title: Deployment Guide
 
 # Deployment guide
 
-[Back to docs home](index.md)
-
 This page expands the shorter repository-root `DEPLOY.md` checklist.
 
 ## Deployment model

@@ -4,8 +4,6 @@ title: PTU Calculator
 
 # PTU calculator
 
-[Back to docs home](index.md)
-
 ## What PTU means in this project
 
 PTU stands for **Provisioned Throughput Unit**. In Azure AI Foundry / Azure OpenAI pricing, PTUs represent reserved throughput capacity for a deployment. Foundry Billing uses synced token usage to answer two practical questions:

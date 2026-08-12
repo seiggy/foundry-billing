@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 650" role="img" aria-labelledby="title desc">
+  <title id="title">Foundry Billing architecture</title>
+  <desc id="desc">The browser authenticates through Microsoft Entra ID and queries the Foundry Billing API. A background worker discovers data from Azure and writes it to PostgreSQL.</desc>
+
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#4fd1c5"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#718096"/>
+    </marker>
+    <style>
+      .label { font: 700 17px Onest, "Segoe UI", sans-serif; fill: #edf2f8; }
+      .detail { font: 400 12px Onest, "Segoe UI", sans-serif; fill: #a8b5c8; }
+      .meta { font: 700 9px Onest, "Segoe UI", sans-serif; letter-spacing: .06em; text-transform: uppercase; fill: #4fd1c5; }
+      .node { fill: #111927; stroke: #2b3d57; stroke-width: 1.5; }
+      .node-strong { fill: #152133; stroke: #4fd1c5; stroke-width: 1.5; }
+      .flow { fill: none; stroke: #4fd1c5; stroke-width: 2; marker-end: url(#arrow-teal); }
+      .flow-muted { fill: none; stroke: #718096; stroke-width: 1.75; marker-end: url(#arrow-muted); }
+    </style>
+  </defs>
+
+  <g>
+    <rect class="node" x="18" y="20" width="174" height="72" rx="18"/>
+    <text class="label" x="36" y="51">Browser</text>
+    <text class="detail" x="36" y="72">React application</text>
+  </g>
+
+  <g>
+    <rect class="node" x="208" y="20" width="174" height="72" rx="18"/>
+    <text class="label" x="226" y="51">Microsoft Entra ID</text>
+    <text class="detail" x="226" y="72">OIDC authentication</text>
+  </g>
+
+  <text class="meta" x="18" y="129">Foundry Billing application</text>
+  <rect x="18" y="142" width="364" height="272" rx="24" fill="#0f1724" stroke="#2b3d57" stroke-width="1.5"/>
+
+  <g>
+    <rect class="node-strong" x="38" y="174" width="324" height="88" rx="18"/>
+    <text class="label" x="58" y="207">API endpoints</text>
+    <text class="detail" x="58" y="230">Auth · inventory · analytics · PTU planning</text>
+    <text class="detail" x="58" y="247">and sync controls</text>
+  </g>
+
+  <g>
+    <rect class="node-strong" x="38" y="294" width="324" height="88" rx="18"/>
+    <text class="label" x="58" y="327">Metrics sync worker</text>
+    <text class="detail" x="58" y="350">Discovers resources and imports token metrics</text>
+    <text class="detail" x="58" y="367">on startup, schedule, or manual request</text>
+  </g>
+
+  <g>
+    <rect class="node" x="18" y="504" width="174" height="116" rx="18"/>
+    <text class="label" x="36" y="537">PostgreSQL</text>
+    <text class="detail" x="36" y="560">Inventory · usage</text>
+    <text class="detail" x="36" y="577">and sync history</text>
+    <text class="meta" x="36" y="599">durable state</text>
+  </g>
+
+  <g>
+    <rect class="node" x="208" y="504" width="174" height="116" rx="18"/>
+    <text class="label" x="226" y="537">Azure sources</text>
+    <text class="detail" x="226" y="560">ARM · Monitor</text>
+    <text class="detail" x="226" y="577">AI Projects</text>
+    <text class="meta" x="226" y="599">live telemetry</text>
+  </g>
+
+  <path class="flow" d="M105 92v28q0 22 22 22h73v32"/>
+  <text class="meta" x="42" y="119">requests</text>
+
+  <path class="flow-muted" d="M295 92v28q0 22-22 22h-73v32"/>
+  <text class="meta" x="358" y="119" text-anchor="end">sign-in</text>
+
+  <path class="flow-muted" d="M105 504v-48q0-22 22-22h51q22 0 22-22V262"/>
+  <text class="meta" x="42" y="463">queries</text>
+
+  <path class="flow" d="M200 382v38q0 22-22 22h-51q-22 0-22 22v40"/>
+  <text class="meta" x="119" y="429">writes</text>
+
+  <path class="flow" d="M295 504v-48q0-22-22-22h-51q-22 0-22-22v-30"/>
+  <text class="meta" x="358" y="463" text-anchor="end">discovers</text>
+</svg>

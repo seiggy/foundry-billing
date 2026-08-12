@@ -1,3 +1,11 @@
 title: Foundry Billing
 description: Unified billing observability for Azure AI Foundry
-theme: jekyll-theme-hacker
+markdown: kramdown
+highlighter: rouge
+permalink: pretty
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

@@ -4,7 +4,7 @@ title: API Reference
 
 # API reference
 
-[Back to docs home](index.md)
+> All identities, resource names, metrics, timestamps, and payload values in examples are synthetic demonstration data.
 
 ## Conventions
 

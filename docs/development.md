@@ -4,8 +4,6 @@ title: Development Guide
 
 # Development guide
 
-[Back to docs home](index.md)
-
 ## Prerequisites
 
 - .NET 10 SDK

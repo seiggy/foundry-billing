@@ -4,8 +4,6 @@ title: Architecture
 
 # Architecture
 
-[Back to docs home](index.md)
-
 ## System components
 
 ### Browser SPA (`src/web`)
@@ -149,7 +147,7 @@ Key points:
 
 ## API endpoint reference table
 
-For example payloads and field-level schemas, see [API reference](api-reference.md).
+For example payloads and field-level schemas, see [API reference](../api-reference/).
 
 | Method | Path | Auth | Parameters / body | Response |
 |---|---|---|---|---|

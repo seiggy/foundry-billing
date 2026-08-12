@@ -4,8 +4,6 @@ title: Configuration
 
 # Configuration
 
-[Back to docs home](index.md)
-
 ## Configuration sources
 
 Foundry Billing uses standard ASP.NET Core configuration precedence:
